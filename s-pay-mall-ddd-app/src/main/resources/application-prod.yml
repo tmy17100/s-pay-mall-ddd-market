@@ -10,8 +10,8 @@ app:
     cross-origin: '*'
     # SC 渠道配置 - 拼团对接渠道值、回调通知
     group-buy-market:
-      api-url: http://127.0.0.1:8091
-      notify-url: http://127.0.0.1:8080/api/v1/test/group_buy_notify
+      api-url: http://117.72.115.188
+      notify-url: http://117.72.115.188/api/v1/alipay/group_buy_notify
       source: s01
       chanel: c01
 
@@ -31,7 +31,7 @@ spring:
   datasource:
     username: root
     password: 123456
-    url: jdbc:mysql://mysql:3306/s-pay-mall?useUnicode=true&characterEncoding=utf8&autoReconnect=true&zeroDateTimeBehavior=convertToNull&serverTimezone=Asia/Shanghai&useSSL=true
+    url: jdbc:mysql://127.0.0.1:3306/s-pay-mall-ddd-market?useUnicode=true&characterEncoding=utf8&autoReconnect=true&zeroDateTimeBehavior=convertToNull&serverTimezone=Asia/Shanghai&useSSL=true
     driver-class-name: com.mysql.cj.jdbc.Driver
   hikari:
     pool-name: Retail_HikariCP
@@ -62,11 +62,19 @@ weixin:
 alipay:
   enabled: true
   app_id: 9021000132689924
-  merchant_private_key: MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCP1O8TRLFyMODdMY1SLx56dJlol/MERVNQqFE3uZI0fOMuII4ZcAoU0cqVtDZiGgvR4sOvfVjSMoVDgp+Co3Vg49VLT5y5D+IMNH/9AhWWWh8oc2aLStAuIiehLr0w6S5K90+yyB/pPBYsioTdWAHrw28UV1iQDJexiOPT3GRLvRrzLVXU2Sk6oKGOazxW9IG0oYHGELxN4KO6FShEb+8I2dH1bR869G7cxcEpS7sKPpnNfkfitJtZjonNqVOgNmIbhAPzA+AOXfAEKCdoCenlCBv+MjHLRguDz+zKqMsdSHe8xoTVd6zlOfAyNlKkELneT+937nsj442bxF6Zpv09AgMBAAECggEAZ3lc9ZO5xNj9LKR1cuaLGrW/l8uY/T2SjrhIlbpfQHuIRKsPD6XW2tuCzuhzJ2htkHV/KkUXHUFTNhpG/wjxbN77l86ShWCz0uwCF9bkCOKU/9jlsNgFpOrVb9PcL8/RigUZxRjMPFMJ8MlGhKbH2wEibJPaFue4SfSdUtF/Jiy1haPje+KOcALPEsE2lwltiQe7vpXkO7bKwxMdWprahw6ERRAlGXN+whPydNZnT6nwVnRo2wWZ6k691FZPMvsJrsPnplZJ6gCx5GKrTdfAe68cizKYmOHYghfTnG+JrwDUk51dCMYfx/RoahdVVMqgXtRdU17afLgjhACBp2TAAQKBgQDEjXAIDq2BQVtRlwT+1DmxmLLrm3N5Tw+t+RExL3MDTjDVTyvAq24Dbv48nTMwyyscTs5h+rTnm00etLYgXHYzxkG99yH5G4ESxMrejKMwH4JJfwB/0eKZ+RwlzafrEJiewMr1s43yMIO8kFMzwu3+EYDQOlsVOrOE4b6+GO+BPQKBgQC7VXbinVP5taGqddhM4uEDZUqVWauPIgcdAvGWtMW6Inhy7rqXm30qkVyi7Xp9vzBVNEvHJ8ujEEi3EzGZ24KEgO1GQQviICHjJjBv1u6sSYg1yGm7HuI1d8L4otpmTTi+ZeUZKnP9C7HVjfNelIMHVIw/ti32BIoDlBnLdpUsAQKBgQC3qY5RCR4Z1K93Gw4A7OCIUi6GODj71uPI5h6pfjQTl6HMAPHaVJY1QSbyDtaBtqcvCXiSV4lpjlXO5n/011FgadaOovos4wWGOztyH6pxUlAVS0Z1KfN7eypRLM3GujhSx8YfN0vhTnIa5iXJDVIEAekDKjRoLvUGq0boLTbH5QKBgHwqQ2gkezpxZrwC6+DaJ+YGRw8CpjFyjmBuSQ5otv2OR2N2U/qUtrt2KX5cBOo/xJtU1D0mZVSpQGkHscKWucV1Zs8/4c55Gbzi3Qvj28IZ4swzD9FUwP5LaNE/r55K5KdeBiFOAB7il3ZCZeJ0cPx0z5iS+ZesnoWMriQrbugBAoGAXwMG2w2ONic3y2jpuOgdbr4s5jv1PYqkx2LELPDaE1mLkAqFTHr+3vYOukMqzHL+v4H9AdR5Iu4Bo3rgPZjlCOkQ7RinFVig66MeKMNVM1irKYaaEVur1xjSpYWvvWg1+cIL9gaNMFcNqsRUtG9U9FqBLrDn1gA4lfDlu02Ttzg=
+  merchant_private_key: MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCm5vMsZacZu7ShMOoWwHpCojCSBIr5Ik0IruxcHxDkuF6c4fLyPSyIxA+wv8mwGcQH6T4xhP2X+q6HwP9OuhSpg4QGxZkpbspQ7VkDICfklE6v3XzSucAxfedWtMzw8GJuASSnkO142xbTmBgPXA75zXtzYcAr5YVhQZ/SndfNFy9B3qHXuI8e7NJ/qCAhtK/0xC/2AJZiw9TStwguFjkulDMzspvwA576Zy8q9pTO5QyY5uzvwkVuVbnMB9TiW945b/pmYznYY0EcXECNbVN9Bg8ibgOwwm3WEZheDOpJzoSXFPOESjENp/cRNgcpZzicRQI23556jiokUFbSl16JAgMBAAECggEAXAMCmL1JzBQBVsQCqZxfSpDjufwrKYHRejIFOBwgUheagV7HcuhqvtNn2wdAh4cM3Vem4+HvdHPM+CZcGejYL0PD63/QGllrzAWtht2ZYJiqcKXohLvGywIgIVr3iPTdLswOixqI8JHIGcrFqOIVl33Cyy9epFSana1yEMjYCcYSHT9+h/2ZvARAQuFWA0kcWwlbL96HjSiKvBZdB8pJXYveqrAt7efSHJVQPaqDPJE1izSI55F9Y9HyrGb6NlCA7Hwf6r7M+7FoSkcAK4HVkXUOHV3amtDQJ6Bu2DfJ5U/k4rcdrlTb7AegKNjFVocaW4vpMxHZ9kEHvFk/l9+UIQKBgQDuR8ucPNKWcwgNoWOpTnXY7P4glTSex6VpkHfEQtbsc/7UDOsejAwnWFU9gsGus+x2Pp4V+JbhDvS5eqQqRSS1bpjzo5rr5na9ejyFpyP/C/ZduJmZ1a1nQFUG69FX5I+YgAqyBFWFWsBRSjDZnISTG+6gX7YCd1LRtUrkEsFujQKBgQCzUE7TRe2DJ1Z2HJg1b4BtFijJxoEerX99zeGAcUDoM1rF2/p8rmxSWKAopeCTIE90fr7/RGnAiCO43XG75MYxcaAyHjy/+de9U2xHZuOA1JSFc6on16DmuauS33Vq0narc5dXCzJXX/Nk3uRQX6JRXPqQC5omCbNx9cuPVq2e7QKBgCewRbXMW7c7icfbbeIxc2eiceGzeIRJ9L9UlN5X07ymxXdEf5Ui9pNHH0uTj/cteOFpJKO8OEVcXF7YkqeHxMmDlm5efdt1E6oTxijs4g4FTA/oQ41gDfX4vTDd7oyZQWHBUga8uhHwP8BKf0B/1YU7Tc/goUxf26eabtL2XMmxAoGBAKvpoqkLsdq8LDiw0Xzpmcb8J77LgZ9X15NVf40VB5WXJr/rVwuSbmfEcEiIP/bOU17s5VD21iywWQ8zv4bUnu9ocJ2cP8IOVrg88uLB0fwB0yLe8ZOhN7H88HGvq3LutLdL6xyYr3r1kvRyfZJRHd3DtrXDadZuFox7it2xzGNBAoGASg0rCIauq273MoHIFoYQnDmGDm1Jr1Iivo6ggPTyhmu1YkeHIXTDc4jv80W0PefyaJ8AN2joZFiEZFJgBb0u82Qv6XYas/YbLceAtq9QMmnHgzZbN7K8L4UidM7/2iDHOJez/Px6qBcm8Ugee4rmEt41EojYvQTXpDERVjGLR5Q=
   alipay_public_key: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmgtSO8GV5YSl01AWgGWe2xKJ9oDfjzf5vNtJS6SSc5klmGMToVdsi3gmLipN04yzmnEEchmFxsuxKLLhdQuC4d9V74I6CVIZPPHtaSuz/T3EZTHtQIGwF705Yrq1bd63l70iTfkrS0Ry9f72SDZEBBLllXfFo+otChwRRN+UXDd8X/bplV3/cbRncV5yWRnHHCgzQiwpH3ilS+sOmMfdfac0bi/xB7HIU6nUX04VCjAR7itSr0OmU8HC6p20Ubvjs45R6VuR7FMI+OahCd3LDe/ayelScfQ4zavruk4HGx3TDH4hLDA3N+xid5Cu5erLDPHtFXfnQHI4n/opQaXo5wIDAQAB
   notify_url: http://xfg-studio.natapp1.cc/api/v1/alipay/alipay_notify_url
-  return_url: https://gaga.plus
+  return_url: http://localhost:63342/s-pay-mall-ddd-market/docs/dev-ops/nginx/html/index.html
   gatewayUrl: https://openapi-sandbox.dl.alipaydev.com/gateway.do
+
+# SC 渠道配置 - 拼团对接渠道值
+sc:
+  group:
+    buy:
+      market:
+        source: s01
+        chanel: c01
 
 # 日志
 logging:
