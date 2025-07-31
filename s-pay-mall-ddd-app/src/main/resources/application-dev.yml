@@ -30,7 +30,7 @@ thread:
 spring:
   datasource:
     username: root
-    password: 123456
+    password: 12345678
     url: jdbc:mysql://127.0.0.1:3306/s-pay-mall-ddd-market?useUnicode=true&characterEncoding=utf8&autoReconnect=true&zeroDateTimeBehavior=convertToNull&serverTimezone=Asia/Shanghai&useSSL=true
     driver-class-name: com.mysql.cj.jdbc.Driver
   hikari:
@@ -45,7 +45,7 @@ spring:
   type: com.zaxxer.hikari.HikariDataSource
   # RabbitMQ
   rabbitmq:
-    addresses: 192.168.1.109
+    addresses: 192.168.1.108
     port: 5672
     username: admin
     password: admin

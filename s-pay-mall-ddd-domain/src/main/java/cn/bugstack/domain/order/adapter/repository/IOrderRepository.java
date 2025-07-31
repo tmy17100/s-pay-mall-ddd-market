@@ -29,4 +29,10 @@ public interface IOrderRepository {
 
     OrderEntity queryOrderByOrderId(String orderId);
 
+    List<OrderEntity> queryUserOrderList(String userId, Long lastId, Integer pageSize);
+
+    OrderEntity queryOrderByUserIdAndOrderId(String userId, String orderId);
+
+    boolean refundOrder(String userId, String orderId);
+
 }
