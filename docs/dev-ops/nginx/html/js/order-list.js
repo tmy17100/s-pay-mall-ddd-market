@@ -115,7 +115,10 @@ class OrderListManager {
         orderDiv.className = 'order-item';
         orderDiv.innerHTML = `
             <div class="order-header">
-                <div class="order-id">订单号: ${order.orderId}</div>
+                <div class="order-id" onclick="orderManager.copyOrderId('${order.orderId}')" title="点击复制订单号">
+                    订单号: <span class="order-id-text">${order.orderId}</span>
+                    <span class="copy-icon">📋</span>
+                </div>
                 <div class="order-status status-${order.status}">${this.getStatusText(order.status)}</div>
             </div>
             <div class="order-content">
@@ -143,7 +146,8 @@ class OrderListManager {
             'PAY_WAIT': '等待支付',
             'PAY_SUCCESS': '支付成功',
             'DEAL_DONE': '交易完成',
-            'CLOSE': '已关闭'
+            'CLOSE': '已关闭',
+            'WAIT_REFUND': '退款中',
         };
         return statusMap[status] || status;
     }
@@ -233,6 +237,91 @@ class OrderListManager {
     
     showSuccess(message) {
         alert('成功: ' + message);
+    }
+    
+    // 复制订单号功能
+    copyOrderId(orderId) {
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(orderId).then(() => {
+                this.showToast('订单号已复制到剪贴板');
+            }).catch(err => {
+                console.error('复制失败:', err);
+                this.fallbackCopyTextToClipboard(orderId);
+            });
+        } else {
+            this.fallbackCopyTextToClipboard(orderId);
+        }
+    }
+    
+    // 兼容旧浏览器的复制方法
+    fallbackCopyTextToClipboard(text) {
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-999999px';
+        textArea.style.top = '-999999px';
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        
+        try {
+            const successful = document.execCommand('copy');
+            if (successful) {
+                this.showToast('订单号已复制到剪贴板');
+            } else {
+                this.showToast('复制失败，请手动复制');
+            }
+        } catch (err) {
+            console.error('复制失败:', err);
+            this.showToast('复制失败，请手动复制');
+        }
+        
+        document.body.removeChild(textArea);
+    }
+    
+    // 显示提示消息
+    showToast(message) {
+        // 移除已存在的提示
+        const existingToast = document.querySelector('.copy-toast');
+        if (existingToast) {
+            existingToast.remove();
+        }
+        
+        // 创建新的提示元素
+        const toast = document.createElement('div');
+        toast.className = 'copy-toast';
+        toast.textContent = message;
+        toast.style.cssText = `
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            z-index: 1000;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        `;
+        
+        document.body.appendChild(toast);
+        
+        // 显示动画
+        setTimeout(() => {
+            toast.style.opacity = '1';
+        }, 100);
+        
+        // 3秒后移除
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.parentNode.removeChild(toast);
+                }
+            }, 300);
+        }, 3000);
     }
 }
 

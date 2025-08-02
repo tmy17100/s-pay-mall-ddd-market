@@ -82,7 +82,7 @@ public class AliPayTest {
     public void test_alipay_certificateExecute() throws AlipayApiException {
 
         AlipayTradeQueryModel bizModel = new AlipayTradeQueryModel();
-        bizModel.setOutTradeNo("daniel82AAAA000032333361Y001");
+        bizModel.setOutTradeNo("571486993823");
 
         AlipayTradeQueryRequest request = new AlipayTradeQueryRequest();
         request.setBizModel(bizModel);

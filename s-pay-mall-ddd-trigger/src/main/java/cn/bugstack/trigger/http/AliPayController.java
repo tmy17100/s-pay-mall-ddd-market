@@ -15,8 +15,12 @@ import cn.bugstack.domain.order.model.valobj.MarketTypeVO;
 import cn.bugstack.domain.order.service.IOrderService;
 import cn.bugstack.types.common.Constants;
 import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
 import com.alipay.api.AlipayApiException;
+import com.alipay.api.AlipayClient;
+import com.alipay.api.domain.AlipayTradeQueryModel;
 import com.alipay.api.internal.util.AlipaySignature;
+import com.alipay.api.request.AlipayTradeQueryRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.*;
@@ -41,6 +45,9 @@ public class AliPayController implements IPayService {
 
     @Resource
     private IOrderService orderService;
+    
+    @Resource
+    private AlipayClient alipayClient;
 
     /**
      * http://localhost:8080/api/v1/alipay/create_pay_order
@@ -228,7 +235,7 @@ public class AliPayController implements IPayService {
             String orderId = requestDTO.getOrderId();
             
             // 执行退单操作
-            boolean success = orderService.refundOrder(userId, orderId);
+            boolean success = orderService.refundMarketOrder(userId, orderId);
             
             RefundOrderResponseDTO responseDTO = new RefundOrderResponseDTO();
             responseDTO.setSuccess(success);
@@ -253,6 +260,83 @@ public class AliPayController implements IPayService {
                     .code(Constants.ResponseCode.UN_ERROR.getCode())
                     .info(Constants.ResponseCode.UN_ERROR.getInfo())
                     .data(responseDTO)
+                    .build();
+        }
+    }
+
+    /**
+     * 测试回调接口 - 主动查询支付宝交易状态
+     * @param outTradeNo 商户订单号
+     * @return 处理结果
+     */
+    @RequestMapping(value = "active_pay_notify", method = RequestMethod.POST)
+    public Response<String> activePayNotify(@RequestParam String outTradeNo) {
+        try {
+            log.info("测试回调接口，开始查询订单: {}", outTradeNo);
+            
+            // 构建支付宝交易查询请求
+            AlipayTradeQueryModel bizModel = new AlipayTradeQueryModel();
+            bizModel.setOutTradeNo(outTradeNo);
+            
+            AlipayTradeQueryRequest queryRequest = new AlipayTradeQueryRequest();
+            queryRequest.setBizModel(bizModel);
+            
+            // 调用支付宝API查询交易状态
+            String body = alipayClient.execute(queryRequest).getBody();
+            log.info("支付宝查询结果: {}", body);
+            
+            // 解析查询结果
+            JSONObject responseJson = JSON.parseObject(body);
+            JSONObject queryResponse = responseJson.getJSONObject("alipay_trade_query_response");
+            
+            if (queryResponse != null && "10000".equals(queryResponse.getString("code"))) {
+                String tradeStatus = queryResponse.getString("trade_status");
+                String tradeNo = queryResponse.getString("trade_no");
+                String totalAmount = queryResponse.getString("total_amount");
+                String gmtPayment = queryResponse.getString("send_pay_date");
+                
+                log.info("查询成功 - 交易状态: {}, 支付宝交易号: {}, 金额: {}, 支付时间: {}", 
+                        tradeStatus, tradeNo, totalAmount, gmtPayment);
+                
+                // 如果交易成功，执行后续流程处理
+                if ("TRADE_SUCCESS".equals(tradeStatus)) {
+                    log.info("交易成功，开始处理后续流程，订单号: {}", outTradeNo);
+                    
+                    // 调用订单服务更新订单状态
+                    orderService.changeOrderPaySuccess(outTradeNo, 
+                            new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").parse(gmtPayment));
+                    
+                    log.info("订单状态更新成功，订单号: {}", outTradeNo);
+                    
+                    return Response.<String>builder()
+                            .code(Constants.ResponseCode.SUCCESS.getCode())
+                            .info(Constants.ResponseCode.SUCCESS.getInfo())
+                            .data("交易成功，订单状态已更新")
+                            .build();
+                } else {
+                    log.info("交易状态非成功状态: {}, 订单号: {}", tradeStatus, outTradeNo);
+                    return Response.<String>builder()
+                            .code(Constants.ResponseCode.SUCCESS.getCode())
+                            .info(Constants.ResponseCode.SUCCESS.getInfo())
+                            .data("交易状态: " + tradeStatus)
+                            .build();
+                }
+            } else {
+                String errorMsg = queryResponse != null ? queryResponse.getString("msg") : "查询失败";
+                log.error("支付宝查询失败: {}, 订单号: {}", errorMsg, outTradeNo);
+                return Response.<String>builder()
+                        .code(Constants.ResponseCode.UN_ERROR.getCode())
+                        .info(Constants.ResponseCode.UN_ERROR.getInfo())
+                        .data("查询失败: " + errorMsg)
+                        .build();
+            }
+            
+        } catch (Exception e) {
+            log.error("测试回调接口异常，订单号: {}", outTradeNo, e);
+            return Response.<String>builder()
+                    .code(Constants.ResponseCode.UN_ERROR.getCode())
+                    .info(Constants.ResponseCode.UN_ERROR.getInfo())
+                    .data("系统异常: " + e.getMessage())
                     .build();
         }
     }
